@@ -225,6 +225,8 @@ export default function Header(){
       console.error("Logout error:", error.message);
     return;
     }
+    localStorage.removeItem("guest-cart");
+    localStorage.removeItem("favorites");
     setSignOff(false);
     router.replace("/");
   }

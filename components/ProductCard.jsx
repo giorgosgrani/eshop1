@@ -472,7 +472,7 @@ export default function ProductCard({
           )}
         </span>
 
-        <span>{message}</span>
+        <span className={message?"pop-up-card":""}>{message}</span>
       </div>
 
       {currentQuantity > 0 ? (

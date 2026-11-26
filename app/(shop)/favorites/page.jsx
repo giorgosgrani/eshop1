@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "../../lib/supabase/client";
-import ProductCard from "../../components/ProductCard";
+import { createClient } from "../../../lib/supabase/client";
+import ProductCard from "../../../components/ProductCard";
 import {Heart } from "lucide-react";
 import Link from "next/link";
 import { LoaderCircle } from "lucide-react";
@@ -13,6 +13,7 @@ export default function Favorites() {
   const [loading,setLoading]=useState(true);
   const [userId, setUserId] = useState(null);
   const supabase = createClient();
+  const [cartItems,setCartItems]=useState([]);
 
 useEffect(() => {
   let cancelled = false;
@@ -30,26 +31,46 @@ useEffect(() => {
       }
 
       let favoriteIds = [];
+      //let cartItems =[];
 
       // 1. Παίρνουμε τα αγαπημένα IDs
       if (user) {
         setUserId(user.id);
+    const { data: favorites, error: favoritesError } = await supabase
+      .from("favorites")
+      .select("product_id")
+      .eq("user_id", user.id);
 
-        const { data, error } = await supabase
-          .from("favorites")
-          .select("product_id")
-          .eq("user_id", user.id);
+    if (favoritesError) {
+      console.error(favoritesError);
+    } else {
+      favoriteIds = (favorites ?? []).map(item => item.product_id);
+    }
 
-        if (cancelled) return;
+    const{data:cart,error:cart_error}= await supabase
+      .from("carts")
+      .select("*")
+      .eq("user_id",user.id)
+      .maybeSingle();
 
-        if (error) {
-          console.error("Error loading favorites:", error);
-          return;
-        }
+    if(cart_error){
+      console.log(cart_error);
+      return;
+    }
+    
+    if (cart) {
+      const { data: items, error: itemsError } = await supabase
+        .from("cart_items")
+        .select("variant_id, quantity")
+        .eq("cart_id", cart.id);
 
-        favoriteIds = (data ?? []).map(item => item.product_id);
-
+      if (itemsError) {
+        console.error("Error fetching cart items:", itemsError);
       } else {
+        setCartItems(items ?? []);
+      }
+    }
+  }else {
         setUserId(null);
 
         favoriteIds = JSON.parse(
@@ -87,29 +108,34 @@ useEffect(() => {
       }
 
       // 4. Μετατροπή δεδομένων για το ProductCard
-      const productsShow = (data ?? []).map(product => ({
-        id: product.id,
-        name: product.name,
-        price: Number(product.price),
-        originalPrice:
-          product.original_price == null
-            ? null
-            : Number(product.original_price),
-        images: [
-          product.image,
-            ...(product.product_images ?? [])
-              .sort((a, b) => a.sort_order - b.sort_order)
-              .map(item => item.image_url)
-          ].filter(Boolean),    
-        category: product.categories?.slug,
-        link: `/products/${product.slug}`,
-        sizes: (product.product_variants ?? [])
-        .filter((variant) => variant.stock > 0)
-        .map((variant) => ({
-          id: variant.id,
-          size: variant.size
-        })),
-      }));
+      const productsShow = (data ?? []).map((product) => ({
+    id: product.id,
+    name: product.name,
+    slug: product.slug,
+    price: Number(product.price),
+    originalPrice:
+      product.original_price == null
+        ? null
+        : Number(product.original_price),
+    category: product.categories?.slug,
+    link: `/products/${product.slug}`,
+    isFeatured: product.is_featured,
+    sizes: (product.product_variants ?? [])
+    .filter((variant) => variant.stock > 0)
+    .map((variant) => ({
+      id: variant.id,
+      size: variant.size,
+      stock:variant.stock
+    })),
+    isOutOfStock: (product.product_variants ?? [])
+      .every((variant) => variant.stock === 0),
+    images: [
+    product.image,
+      ...(product.product_images ?? [])
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .map(item => item.image_url)
+    ].filter(Boolean),    
+  }));
 
       setProducts(productsShow);
 
@@ -148,7 +174,10 @@ useEffect(() => {
     {products.length > 0 ? <div className="favorite-container">
     <div className="favorite-grid">
       {products.map((product)=>(
-        <ProductCard key={product.id} {...product} initialFavorite={true} userId={userId} onFavoriteRemoved={removeFavorite}/>
+        <ProductCard key={product.id} {...product} initialFavorite={true} userId={userId} onFavoriteRemoved={removeFavorite}
+          initialCartItems={cartItems.filter((item) =>
+                product.sizes.some((variant) => variant.id === item.variant_id))}
+        />
       ))}
       
     </div>

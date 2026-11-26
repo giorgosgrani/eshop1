@@ -4,7 +4,7 @@
 import { useEffect, useState,useRef } from "react";
 import Link from "next/link";
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight,LoaderCircle } from "lucide-react";
-import { createClient } from "../../lib/supabase/client";
+import { createClient } from "../../../lib/supabase/client";
 
 export default function CartPage() {
   const [cart, setCart] = useState([]);
@@ -16,6 +16,7 @@ export default function CartPage() {
   const [message,setMessage]=useState("");
   const [isGuest, setIsGuest] = useState(false);
   const [focused,setFocused]=useState(null);
+  const [checkOut,setCheckOut]=useState(true);
 
   useEffect(() => {
     async function checkUser() {
@@ -144,7 +145,7 @@ export default function CartPage() {
         });
 
         setCart(cartProducts);
-        console.log(cartProducts);
+        //console.log(cartProducts);
 
       } catch (error) {
         console.error("Error loading cart:", error);
@@ -285,6 +286,9 @@ async function changeQuantity(move, item, del = false) {
     setIsUpdating(false);
   }
 }
+const hasStockIssue = cart.some(
+  (product) => product.quantity > product.stock
+);
 
   return (
     <main className="cart-page">
@@ -338,7 +342,7 @@ async function changeQuantity(move, item, del = false) {
                   <h3>{product.name}</h3>
 
                   {product.size && (
-                    <p>Μέγεθος: {product.size}</p>
+                    <p>Μέγεθος: {product.size}<span className="pop-up-cart">{product.variant_id === focused && message}</span></p>
                   )}
 
                   <strong>{formatPrice(product.price)}</strong>
@@ -365,7 +369,8 @@ async function changeQuantity(move, item, del = false) {
                       <Minus size={15} />
                     </button>
 
-                    <span>{product.quantity}</span>
+                    <div>{product.quantity}</div>
+                    
 
                     <button
                       type="button"
@@ -376,13 +381,15 @@ async function changeQuantity(move, item, del = false) {
                       <Plus size={15} />
                     </button>
                   </div>
-                  <div>{product.variant_id === focused && message}</div>
+                  
 
                   <strong>
                     {formatPrice(product.price * product.quantity)}
                   </strong>
                 </div>
+                {product.quantity>product.stock && <span className="cart-stock-warning">Το διαθέσιμο απόθεμα είναι {product.stock},μείωσε την ποσότητα για να προχωρήσεις σε παραγγελία</span>}
               </article>
+              
             ))}
           </section>
 
@@ -407,10 +414,9 @@ async function changeQuantity(move, item, del = false) {
             <button
               className="cart-checkout"
               type="button"
-              disabled={isUpdating}
+              disabled={isUpdating || hasStockIssue}
               title="Το checkout δεν έχει υλοποιηθεί ακόμη"
-            >
-              Ολοκλήρωση αγοράς
+            >{hasStockIssue?"Μειώστε τις ποσότητες":"Ολοκλήρωση αγοράς"}
               <ArrowRight size={18} />
             </button>
 

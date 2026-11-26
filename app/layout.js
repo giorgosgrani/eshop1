@@ -12,13 +12,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="el">
       <body>
-        <Suspense fallback={null}>
-          <Header />
-        </Suspense>
+        
 
         <main>{children}</main>
 
-        <Footer/>
+        
         
       </body>
     </html>

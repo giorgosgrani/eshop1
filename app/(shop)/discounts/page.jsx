@@ -1,16 +1,15 @@
 
-import { createClient } from "../../lib/supabase/server";
-import ProductCard from "../../components/ProductCard";
-import ProductFilters from "../../components/ProductFilters";
+import { createClient } from "../../../lib/supabase/server";
+import ProductCard from "../../../components/ProductCard";
+import ProductFilters from "../../../components/ProductFilters";
 import { Suspense } from "react";
-import ProductSort from "../../components/ProductSort";
+import ProductSort from "../../../components/ProductSort";
 
-export default async function ProductsPage({ searchParams }) {
+export default async function Discounts({ searchParams }) {
   const { category, price, size ,sort } = await searchParams;
 
   // 1. Δημιουργούμε τον Supabase client στον server
   const supabase = await createClient();
-
 
   // 2. Φέρνουμε τα ενεργά προϊόντα από τη βάση
   const { data, error } = await supabase
@@ -21,7 +20,8 @@ export default async function ProductsPage({ searchParams }) {
       product_variants(id,size, stock),
       product_images(image_url, sort_order)
     `)
-    .eq("is_active", true);
+    .eq("is_active", true)
+    .not("original_price", "is", null);
 
   if (error) {
     console.error("Error fetching products:", error.message);
@@ -44,7 +44,6 @@ export default async function ProductsPage({ searchParams }) {
     } else {
       favoriteIds = (favorites ?? []).map(item => item.product_id);
     }
-
     const{data:cart,error:cart_error}= await supabase
       .from("carts")
       .select("*")
@@ -137,13 +136,13 @@ export default async function ProductsPage({ searchParams }) {
         <p>{filteredProducts.length} προϊόντα</p>
 
         <Suspense fallback={null}>
-          <ProductSort type="products"/>
+          <ProductSort type="discounts"/>
         </Suspense>
       </div>
 
       <div className="products-layout">
         <Suspense fallback={<p>Φόρτωση φίλτρων...</p>}>
-          <ProductFilters maxPriceStart={maxPriceStart} type="products"/>
+          <ProductFilters maxPriceStart={maxPriceStart} type="discounts"/>
         </Suspense>
 
         <div className="products-grid">
