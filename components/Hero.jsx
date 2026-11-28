@@ -42,7 +42,12 @@ export default function Hero(){
       backgroundImage: `url("${slides[slideCount].image}")`
     }}
   >
-    <div className="hero-content">
+    <div
+      className="hero-content"
+      style={{
+        "--hero-text-color": slides[slideCount].text_color ?? "black"
+      }}
+    >
 
         <span className="hero-label">
           {slides[slideCount].title}

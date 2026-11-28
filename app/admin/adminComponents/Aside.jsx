@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -8,14 +9,26 @@ import {
   Images,
   Paintbrush,
   Settings,
+  Menu,
 } from "lucide-react";
+import { useState } from "react";
 
 export default function Aside({user}) {
+  const [drop,setDrop]=useState(false);
   return (
     <aside className="admin-aside">
-      <h2>Eshop1</h2>
+      <h2>Eshop1 <button className={`admin-button-mobile ${drop?"active-button":""}`} 
+      onClick={()=>setDrop(!drop)}
+      aria-label="Άνοιγμα ή κλείσιμο μενού"
+      aria-expanded={drop}>< Menu size={20} /></button></h2> 
 
-      <nav className="admin-nav">
+      <nav className={`admin-nav ${drop?"admin-nav-mobile":""}`}
+      onClick={(e) => {
+        if (e.target.closest("a")) {
+          setDrop(false);
+        }
+      }}
+      >
         <Link href="/admin">
           <LayoutDashboard size={20} />
           Πίνακας ελέγχου

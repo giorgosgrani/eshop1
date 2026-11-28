@@ -37,7 +37,7 @@ export default function HomepageAdmin() {
       </header>
 
       <div className="homepage-admin-sections">
-        <section className="homepage-admin-card">
+        {(!adjust || adjust === "hero") &&<section className="homepage-admin-card">
           <h2>Hero Slider</h2>
           <p>Διαχείριση των slides της αρχικής.</p>
           <button
@@ -50,29 +50,43 @@ export default function HomepageAdmin() {
             }
             }
           >Διαχείριση</button>
-        </section>
+        </section>}
 
-        <section className="homepage-admin-card">
+        {(!adjust || adjust === "category") &&<section className="homepage-admin-card">
           <h2>Κατηγορίες</h2>
           <p>Ορισμός κατηγοριών και πως εμφανίζονται στην αρχική.</p>
           <button>Διαχείριση</button>
-        </section>
+        </section>}
 
-        <section className="homepage-admin-card">
+        {(!adjust || adjust === "products")&&<section className="homepage-admin-card">
           <h2>Προτεινόμενα Προϊόντα</h2>
           <p>Επιλογή προϊόντων για την αρχική.</p>
-          <button>Διαχείριση</button>
-        </section>
+          <button
+            onClick={()=>
+            {
+              if(!adjust)
+                setAdjust("products");
+              else
+                return;
+            }
+            }
+          >Διαχείριση</button>
+        </section>}
 
-        <section className="homepage-admin-card">
+        {(!adjust || adjust === "promo") &&<section className="homepage-admin-card">
           <h2>Promotional Banners</h2>
           <p>Επεξεργασία εικόνων και προσφορών.</p>
           <button>Διαχείριση</button>
-        </section>
+        </section>}
       </div>
       {adjust==="hero" && <div className="homepage-content">
           <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
           <HeroForm slides={slideData ?? []}/>
+      </div>}
+
+      {adjust==="products" && <div className="homepage-content">
+          <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
+          <FeaturedAdjust  featured={featuredData ??[]}/>
       </div>}
 
     </section>
