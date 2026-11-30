@@ -37,18 +37,25 @@ export default function BenefitsSection() {
 
   return (
     <section className="benefits-section">
-      {benefits.map((benefit) => {
-        const Icon = benefit.icon;
+      <div className="benefits-track">
+        {[...benefits, ...benefits].map((benefit, index) => {
+          const Icon = benefit.icon;
 
-        return (
-          <div className="benefit-card" key={benefit.id}>
-            <Icon size={28} strokeWidth={1.6} />
-
-            <h3>{benefit.title}</h3>
-            <p>{benefit.description}</p>
-          </div>
-        );
-      })}
+          return (
+            <div
+              className="benefit-card"
+              key={`${benefit.id}-${index}`}
+              aria-hidden={index >= benefits.length ? true : undefined}
+            >
+              <Icon size={28} strokeWidth={1.6} />
+              <span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

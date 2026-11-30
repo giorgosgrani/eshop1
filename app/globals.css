@@ -1,6 +1,4 @@
-/* ESHOP TEMPLATE 1 — globals.css
-   Replace the old file entirely; do not append this to the old rules.
-*/
+
 
 /* =========================
    GLOBAL
@@ -298,8 +296,8 @@ main {
   align-items: center;
   width: calc(100%);
   
-  min-height: 460px;
-  margin: 20px auto;
+  min-height: 560px;
+  margin: 0px auto ;
   padding: 28px clamp(28px, 7vw, 112px);
   background-color: #ede4d8;
   background-size: cover;
@@ -677,7 +675,7 @@ main {
   .hero {
     width: calc(100%);
     min-height: 335px;
-    margin: 16px auto;
+    margin: 0px auto;
     padding: 24px 18px;
     background-image:
       linear-gradient(90deg, rgba(245, 240, 232, 0.97) 0%, rgba(245, 240, 232, 0.80) 55%, rgba(245, 240, 232, 0.20) 100%),
@@ -891,10 +889,10 @@ main {
 .categoriesSection{
   background-color:#f3f4f6 ;
   display: block;
-  padding-left: 100px;
+  padding-left: 10px;
   padding-bottom: 20px;
   padding-top: 20px;
-  
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   margin: 0px 0px;
 }
 
@@ -929,7 +927,6 @@ main {
   background-size: cover;
   background-position: center 45%;
   background-repeat: no-repeat;
-  border-radius: 12px;
   overflow: hidden;
   transition: background-size 0.4s ease;
   background-size: 100% 100%;
@@ -1010,7 +1007,10 @@ main {
 .categories-arrows {
   display: flex;
   gap: 10px;
-  margin-right: 140px;
+  margin-right: 20px;
+}
+.featured-arrows{
+  margin-right: 20px;
 }
 
 @media (max-width: 900px) {
@@ -1042,7 +1042,7 @@ main {
 .featuredSection{
   background-color:#f3f4f6 ;
   display: block;
-  padding-left: 100px;
+  padding-left: 10px;
   padding-bottom: 20px;
   padding-top: 20px;
   
@@ -1055,13 +1055,12 @@ main {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  gap: 100px;
+  gap: 10px;
 }
 
 .product-card {
-  border-radius: 12px;
   overflow: hidden;
-  box-shadow:0px 12px 35px #00000015;
+  
   scroll-snap-align: start;
   flex-shrink: 0;
   display: flex;
@@ -1123,22 +1122,24 @@ main {
   font-weight: 700;
 }
 .add-to-cart{
-  font-size: 17px;
-  background-color: black;
-  height: 35px;
-  border-radius: 8px;
-  font-weight: 500;
-  transition: transform 0.6s ease;
-  margin-bottom: 20px;
-  margin-left: 5px;
-  margin-right: 5px;
-  color:white;
   display: flex;
+  flex: 1 1 0;
+  align-items: center;
   justify-content: center;
-  text-align: center;
+  min-width: 0;
+  width: auto;
+  height: 38px;
+  margin: 0;
   padding: 5px;
-  gap: 12px;
-  margin-top: auto;
+  gap: 8px;
+  background-color: black;
+  color: white;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.6s ease;
 }
 .add-to-cart:hover {
   transform: scale(1.05);
@@ -1149,6 +1150,15 @@ main {
   background-size: 110% 110%;
   box-shadow:10px 12px 35px #00000015;
 }
+.featured-top > span{
+  font-size: 40px;
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+.featured-top{
+  display: flex;
+  justify-content: space-between;
+}
+
 @media (max-width: 900px) {
   .featuredSection {
     padding: 20px 12px;
@@ -1167,7 +1177,7 @@ main {
 
   .product-image {
     width: 100%;
-    height: 160px;
+    height: 190px;
     background-size: cover;
   }
 
@@ -1187,79 +1197,145 @@ main {
   .add-to-cart {
     font-size: 11px;
     gap: 5px;
-    margin: 4px 0 0;
     padding: 6px 4px;
   }
 }
 
+/* BENEFITS - DESKTOP */
+
 .benefits-section {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 20px;
-  padding: 10px 60px;
-  margin: 30px 0px;
-  background-color: #f9fafb;
- 
+  padding: 8px 60px;
+  margin-bottom: 0px;
+  background-color: rgb(248, 238, 220);
+}
+
+.benefits-track {
+  display: contents;
+}
+
+/* Κρύβουμε τις διπλές κάρτες στο desktop */
+.benefit-card:nth-child(n + 5) {
+  display: none;
 }
 
 .benefit-card {
-  text-align: center;
-  padding: 25px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px;
+  min-width: 0;
+}
+
+.benefit-card > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .benefit-card svg {
+  flex-shrink: 0;
   color: #111827;
-  margin-bottom: 15px;
 }
 
 .benefit-card h3 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin: 0;
 }
 
 .benefit-card p {
-  font-size: 14px;
+  font-size: 13px;
   color: #6b7280;
-  line-height: 1.5;
+  line-height: 1.4;
+  margin: 0;
 }
 
+/* BENEFITS - MOBILE */
+
 @media (max-width: 900px) {
+
   .benefits-section {
-    grid-template-columns: repeat(4, 1fr);
-    padding: 1px 7px;
-    gap: 12px;
-    margin: 30px 0px;
+    display: block;
+    overflow: hidden;
+    padding: 2px 0;
+    margin-bottom: 0px;
   }
 
-  .benefit-card {
-    padding: 10px 5px;
+  .benefits-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 8px;
+    animation: benefits-scroll 10s linear infinite;
+  }
+
+  .benefit-card,
+  .benefit-card:nth-child(n + 5) {
+    display: flex;
+    flex: 0 0 210px;
+    width: 170px;
+    min-height: 60px;
+    max-height: none;
+    padding: 6px 8px;
+    gap: 7px;
+    justify-content: flex-start;
+    box-sizing: border-box;
   }
 
   .benefit-card svg {
-    width: 15px;
-    height: 15px;
-    margin-bottom: 6px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .benefit-card > span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
   }
 
   .benefit-card h3 {
-    font-size: 13px;
-    margin-bottom: 4px;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.25;
   }
 
   .benefit-card p {
     font-size: 11px;
-    line-height: 1.4;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  @keyframes benefits-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(-50% - 4px));
+    }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .benefits-track {
+    animation: none;
+  }
+}
+
+
 .promotional-banner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin: 20px auto;
+  margin: 20px 0px;
   background-color: #eee5d9;
-  border-radius: 24px;
   overflow: hidden;
-  max-width: 1536px;
   min-height: 260px;
 }
 
@@ -2478,7 +2554,10 @@ main {
 .empty-favorite-btn:hover {
   background: #374151;
 }
-
+.prices{
+  display: flex;
+  gap:10px
+}
 @media (max-width: 500px) {
   .empty-favorite {
     min-height: 330px;
@@ -2494,7 +2573,7 @@ main {
   text-decoration: line-through;
   color: #999;
   margin-left: 8px;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 
@@ -3376,25 +3455,35 @@ main {
 .size-selector:hover{
   background-color: rgb(156, 148, 148);
   cursor: pointer;
+  
 }
-.size-selector.active{
-  background-color: #8f97a9;
+.size-selector{
+  background-color: #f6f6f6;
+  border-radius: 15px;
+  flex: 0 0 40%;
+  min-width: 0;
+  height: 38px;
+}
+.cart-size{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
 }
 
 .cart-quantity-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 90%;
+  flex: 1 1 0;
+  min-width: 0;
   background: #181818;
   color: white;
   border-radius: 8px;
   overflow: hidden;
-  margin-bottom: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  height:35px;
-  margin-top: auto;
+  margin: 0;
+  height: 38px;
 }
 
 .cart-quantity-controls button {
@@ -3419,20 +3508,6 @@ main {
 .cart-quantity-controls span {
   font-size: 17px;
   font-weight: 600;
-}
-
-button.add-to-cart {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 90%;
-  cursor: pointer;
-  margin-bottom: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  height:35px;
-  margin-top: auto;
 }
 
 .product-details {
@@ -3966,3 +4041,359 @@ button.add-to-cart {
 .hero-content p {
   color: var(--hero-text-color);
 }
+.featured-products-adjust{
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap:4px
+}
+.featured-button{
+  border-radius: 15px;
+  border: none;
+  padding: 5px 0px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  font-weight: 600;
+  background-color: rgb(254, 0, 0);
+}
+.featured-button:hover{
+  transform: translateY(-3px);
+}
+
+@media (max-width:900px){
+  .featured-products-adjust{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+}
+}
+.featured-button.active{
+  background-color: rgb(61, 179, 61);
+}
+
+/* =========================================
+   CATEGORIES - SHARED
+========================================= */
+
+.categories-wrapper {
+  position: relative;
+}
+
+.categories-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.categories-trigger-icon {
+  transition: transform 0.2s ease;
+}
+
+.category-item {
+  position: relative;
+  min-width: 0;
+}
+
+.category-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.category-parent-link {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.subcategory-toggle {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.subcategory-menu {
+  z-index: 1001;
+}
+
+.subcategory-menu a {
+  display: block;
+  text-decoration: none;
+}
+
+.subcategory-all {
+  font-weight: 600;
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 769px) {
+
+  .categories-wrapper {
+    position: relative;
+  }
+
+  /* Κύριο dropdown */
+
+  .categoriesDrop,
+  .categoriesDrop.openCategoriesMenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 230px;
+    min-width: 230px;
+
+    padding: 8px 0;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+    z-index: 1000;
+    overflow: visible;
+  }
+
+  /* Hover στο Κατηγορίες */
+
+  .categories-wrapper:hover > .categoriesDrop,
+  .categories-wrapper:has(> .categories-trigger:focus-visible)
+    > .categoriesDrop {
+    display: block;
+  }
+
+  .categories-wrapper:hover .categories-trigger-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Κύριες κατηγορίες */
+
+  .category-main {
+    min-height: 44px;
+    transition: background 0.15s ease;
+  }
+
+  .category-parent-link {
+    padding: 12px 15px;
+    color: #222;
+    font-size: 14px;
+  }
+
+  .category-item:hover > .category-main,
+  .category-item:focus-within > .category-main {
+    background: #f5f5f5;
+  }
+
+  /* Βελάκι desktop */
+
+  .desktop-category-arrow {
+    display: block;
+    margin-right: 12px;
+    color: #777;
+    flex-shrink: 0;
+  }
+
+  /* Mobile button κρυφό στο desktop */
+
+  .subcategory-toggle {
+    display: none;
+  }
+
+  /* Υποκατηγορίες δίπλα */
+
+  .subcategory-menu {
+    display: none;
+
+    position: absolute;
+    top: -8px;
+    left: 100%;
+
+    min-width: 230px;
+    padding: 8px 0;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Άνοιγμα με hover */
+
+  .category-item:hover > .subcategory-menu,
+  .category-item:focus-within > .subcategory-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Links υποκατηγοριών */
+
+  .subcategory-menu a {
+    padding: 12px 16px;
+    color: #222;
+    font-size: 14px;
+    transition: background 0.15s ease;
+  }
+
+  .subcategory-menu a:hover {
+    background: #f5f5f5;
+  }
+
+  /* Όλα τα Ρούχα */
+
+  .subcategory-menu .subcategory-all {
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .categories-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .categories-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Dropdown κλειστό */
+
+  .categoriesDrop {
+    display: none;
+    position: static;
+
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    padding: 4px 0 4px 12px;
+    overflow: visible;
+  }
+
+  /* Άνοιγμα με πάτημα */
+
+  .categoriesDrop.openCategoriesMenu {
+    display: block;
+  }
+
+  /* Κύρια κατηγορία */
+
+  .category-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .category-parent-link {
+    flex: 1;
+    padding: 12px 10px;
+    color: inherit;
+    font-size: 14px;
+  }
+
+  /* Κρύβουμε το desktop βελάκι */
+
+  .desktop-category-arrow {
+    display: none;
+  }
+
+  /* Mobile expand button */
+
+  .subcategory-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 15px;
+    color: inherit;
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+  }
+
+  .subcategory-toggle svg {
+    transition: transform 0.2s ease;
+  }
+
+  .subcategory-toggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+
+  /* Υποκατηγορίες κλειστές */
+
+  .subcategory-menu {
+    display: none;
+
+    position: static;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0 0 6px 16px;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Άνοιγμα υποκατηγορίας */
+
+  .subcategory-menu.subcategory-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .subcategory-menu a {
+    padding: 10px 12px;
+    color: inherit;
+    font-size: 13px;
+  }
+
+  .subcategory-menu .subcategory-all {
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+  }
+
+}
+.hero-order-actions{
+  position: absolute;
+  top: 5%;
+  right: 1%;
+  display: flex;
+  gap:5px;
+}
+
+.hero-order-actions button{
+  border-radius: 15px;
+  border: none;
+  padding: 10px;
+  background-color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+

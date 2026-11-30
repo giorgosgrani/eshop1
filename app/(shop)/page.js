@@ -9,10 +9,10 @@ import PromotionalBanner from "../../components/PromotionalBanner.jsx";
 export default function Home() {
   return (
     <main>
+      <BenefitsSection/>
       <Hero/>
       <CategoriesSection/>
       <FeaturedProducts/>
-      <BenefitsSection/>
       <PromotionalBanner/>
     </main>
   );

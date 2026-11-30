@@ -385,129 +385,140 @@ export default function ProductCard({
   }
   }
 
-  return (
-    <div className="product-card">
-      <div
-        className="product-image"
-        style={{
-          backgroundImage: `url("${images[currentImage]}")`
+  
+return (
+  <div className="product-card">
+    <div
+      className="product-image"
+      style={{
+        backgroundImage: `url("${images[currentImage]}")`
+      }}
+    >
+      <div className="image-arrows">
+        <button
+          type="button"
+          className="image-prev"
+          onClick={() => moveImage(-1)}
+          aria-label="Προηγούμενη φωτογραφία"
+        >
+          <ChevronLeft size={22} />
+        </button>
+
+        <button
+          type="button"
+          className="image-next"
+          onClick={() => moveImage(1)}
+          aria-label="Επόμενη φωτογραφία"
+        >
+          <ChevronRight size={22} />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className="favorite-btn"
+        onClick={() => {
+          const newFav = !isFavorite;
+          handleFavorites(newFav, id);
         }}
+        aria-label={
+          isFavorite
+            ? "Αφαίρεση από αγαπημένα"
+            : "Προσθήκη στα αγαπημένα"
+        }
+        aria-pressed={isFavorite}
       >
-        <div className="image-arrows">
-          <button
-            type="button"
-            className="image-prev"
-            onClick={() => moveImage(-1)}
-            aria-label="Προηγούμενη φωτογραφία"
-          >
-            <ChevronLeft size={22} />
-          </button>
-
-          <button
-            type="button"
-            className="image-next"
-            onClick={() => moveImage(1)}
-            aria-label="Επόμενη φωτογραφία"
-          >
-            <ChevronRight size={22} />
-          </button>
-        </div>
-
-        <button
-          type="button"
-          className="favorite-btn"
-          onClick={() => {
-            const newFav = !isFavorite;
-            handleFavorites(newFav, id);
-          }}
-          aria-label={
-            isFavorite
-              ? "Αφαίρεση από αγαπημένα"
-              : "Προσθήκη στα αγαπημένα"
-          }
-          aria-pressed={isFavorite}
-        >
-          <Heart
-            size={20}
-            color={isFavorite ? "#ef4444" : "#111827"}
-            fill={isFavorite ? "#ef4444" : "none"}
-          />
-        </button>
-      </div>
-
-      <div className="product-details">
-        <span>{name}</span>
-
-        <span>
-          {price} €{" "}
-          {originalPrice != null && (
-            <span className="original-price">
-              {originalPrice} €
-            </span>
-          )}
-        </span>
-
-        <span className="sizes-flex1">
-          {isOutOfStock ? (
-            <span>Εξαντλήθηκε</span>
-          ) : (
-            sizes.map((size) => (
-              <button
-                type="button"
-                key={size.id}
-                className={`size-selector ${
-                  selectedSize === size.size ? "active" : ""
-                }`}
-                onClick={() =>
-                  setSelectedSize(
-                    selectedSize === size.size
-                      ? null
-                      : size.size
-                  )
-                }
-              >
-                {size.size}
-              </button>
-            ))
-          )}
-        </span>
-
-        <span className={message?"pop-up-card":""}>{message}</span>
-      </div>
-
-      {currentQuantity > 0 ? (
-        <div className="cart-quantity-controls">
-          <button
-            type="button"
-            onClick={() => changeQuantity(-1)}
-            disabled={isUpdating}
-            aria-label="Μείωση ποσότητας"
-          >
-            −
-          </button>
-
-          <span>{currentQuantity}</span>
-
-          <button
-            type="button"
-            onClick={() => changeQuantity(1)}
-            disabled={isUpdating}
-            aria-label="Αύξηση ποσότητας"
-          >
-            +
-          </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="add-to-cart"
-          onClick={addToCart}
-          disabled={isUpdating || isOutOfStock}
-        >
-          <ShoppingCart size={20} color="white" />
-          Προσθήκη στο καλάθι
-        </button>
-      )}
+        <Heart
+          size={20}
+          color={isFavorite ? "#ef4444" : "#111827"}
+          fill={isFavorite ? "#ef4444" : "none"}
+        />
+      </button>
     </div>
-  );
+
+    <div className="product-details">
+      <span>{name}</span>
+
+      <span className="prices">
+        {price} €{" "}
+        {originalPrice != null && (<>
+          <span className="original-price">
+            {originalPrice} € 
+          </span>
+          <span >-{(100 - (price / originalPrice) * 100).toFixed(1)}%</span>
+          </>
+        )}
+      </span>
+
+      <div className="cart-size">
+        <select
+          className="size-selector"
+          value={selectedSize ?? ""}
+          onChange={(e) =>
+            setSelectedSize(e.target.value || null)
+          }
+          disabled={isOutOfStock}
+        >
+          {isOutOfStock ? (
+            <option value="">Εξαντλήθηκε</option>
+          ) : (
+            <>
+              <option value="">Επιλογή μεγέθους</option>
+
+              {sizes.map((size) => (
+                <option
+                  key={size.id}
+                  value={size.size}
+                  disabled={size.stock < 1}
+                >
+                  {size.size}
+                  {size.stock < 1 ? " - Εξαντλήθηκε" : ""}
+                </option>
+              ))}
+            </>
+          )}
+        </select>
+
+        {currentQuantity > 0 ? (
+          <div className="cart-quantity-controls">
+            <button
+              type="button"
+              onClick={() => changeQuantity(-1)}
+              disabled={isUpdating}
+              aria-label="Μείωση ποσότητας"
+            >
+              −
+            </button>
+
+            <span>{currentQuantity}</span>
+
+            <button
+              type="button"
+              onClick={() => changeQuantity(1)}
+              disabled={isUpdating}
+              aria-label="Αύξηση ποσότητας"
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="add-to-cart"
+            onClick={addToCart}
+            disabled={isUpdating || isOutOfStock}
+          >
+            <ShoppingCart size={20} color="white" />
+            Προσθήκη
+          </button>
+        )}
+      </div>
+
+      <span className={message ? "pop-up-card" : ""}>
+        {message}
+      </span>
+    </div>
+  </div>
+);
+
 }

@@ -157,6 +157,47 @@ export default function HeroForm({ slides = [] }) {
       )
     );
   }
+ async function moveSlide(slide, move) {
+  const nextSlide = localSlides.find(
+    item => item.position === slide.position + 1
+  );
+
+  if(move===1){
+
+   const { error } = await supabase
+      .from("hero_slides")
+      .update({ position: index + 1 })
+      .eq("id", slide.id);
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+  }
+
+  setLocalSlides((prev) => {
+    const updated = [...prev];
+
+    const currentIndex = updated.findIndex(
+      (item) => item.id === slide.id
+    );
+
+    const newIndex = currentIndex + move;
+
+    if (
+      currentIndex === -1 ||
+      newIndex < 0 ||
+      newIndex >= updated.length
+    ) {
+      return prev;
+    }
+
+    [updated[currentIndex], updated[newIndex]] =
+      [updated[newIndex], updated[currentIndex]];
+
+    return updated;
+  });
+}
 
   return (
     <div>
@@ -166,7 +207,7 @@ export default function HeroForm({ slides = [] }) {
         {localSlides.length === 0 ? (
           <p>Δεν υπάρχουν Hero Slides.</p>
         ) : (
-          localSlides.map((slide) => (
+          localSlides.map((slide,index) => (
             <section
               className="hero"
               key={slide.id}
@@ -237,6 +278,26 @@ export default function HeroForm({ slides = [] }) {
               >
                 Διαγραφή
               </button>
+
+              <div className="hero-order-actions">
+              <button
+                type="button"
+                onClick={() => moveSlide(slide,-1)}
+                disabled={slide.position===1}
+                aria-label="Μετακίνηση πάνω"
+              >
+                <ArrowUp size={18} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => moveSlide(slide,1)}
+                disabled={slide.position===localSlides.length-1}
+                aria-label="Μετακίνηση κάτω"
+              >
+                <ArrowDown size={18} />
+              </button>
+            </div>
             </section>
           ))
         )}

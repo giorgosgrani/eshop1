@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from "react";
 import HeroForm from "../../adminComponents/HeroForm";
+import FeaturedAdjust from "../../adminComponents/FeaturedAdjust";
 import { createClient } from "../../../../lib/supabase/client";
 
 export default function HomepageAdmin() {
@@ -86,7 +87,7 @@ export default function HomepageAdmin() {
 
       {adjust==="products" && <div className="homepage-content">
           <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
-          <FeaturedAdjust  featured={featuredData ??[]}/>
+          <FeaturedAdjust/>
       </div>}
 
     </section>

@@ -181,7 +181,7 @@ export default function FeaturedProducts() {
   return (
     <div className="featuredSection">
       <div className="featured-top">
-        <h2>Προτεινόμενα προϊόντα</h2>
+        <span>Best Sellers</span>
 
         <div className="featured-arrows">
           <button
