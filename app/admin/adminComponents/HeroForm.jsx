@@ -21,13 +21,16 @@ export default function HeroForm({ slides = [] }) {
   const [form, setForm] = useState(initialForm);
   const supabase = createClient();
 
+  
   const [localSlides, setLocalSlides] = useState(slides);
   const [newSlide, setNewSlide] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
+  const [loading,setLoading]=useState(false);
 
   useEffect(() => {
     setLocalSlides(slides);
+    console.log(slides);
   }, [slides]);
 
   useEffect(() => {
@@ -102,7 +105,8 @@ export default function HeroForm({ slides = [] }) {
 
     const { data: urlData } = supabase.storage
       .from("hero")
-      .getPublicUrl(uploadData.path);
+      .getPublicUrl(uploadData.path)
+      
 
     const imageUrl = urlData.publicUrl;
 
@@ -158,45 +162,91 @@ export default function HeroForm({ slides = [] }) {
     );
   }
  async function moveSlide(slide, move) {
+  //για οταν παταω το κουμπι κατω πχ στην 1 να ξερουμε ποια ειναι η 2 για να γινει εναλλαγη
   const nextSlide = localSlides.find(
     item => item.position === slide.position + 1
   );
-
-  if(move===1){
+  //για οταν παταω το πανω
+  const prevSlide= localSlides.find(
+    item=>item.position===slide.position-1
+  );
+  setLoading(true);
+  if(move>0){
 
    const { error } = await supabase
       .from("hero_slides")
-      .update({ position: index + 1 })
+      .update({ position: slide.position + 1 })
       .eq("id", slide.id);
 
     if (error) {
       console.error(error);
       return;
     }
+    const{error:error2}=await supabase
+      .from("hero_slides")
+      .update({position:nextSlide.position-1})
+      .eq("id",nextSlide.id);
+    
+    if(error2){
+      console.error(error2);
+      return;
+    }  
+  }
+  else{
+
+   const { error } = await supabase
+      .from("hero_slides")
+      .update({ position: slide.position - 1 })
+      .eq("id", slide.id);
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+    const{error:error2}=await supabase
+      .from("hero_slides")
+      .update({position:prevSlide.position+1})
+      .eq("id",prevSlide.id);
+    
+    if(error2){
+      console.error(error2);
+      return;
+    }  
   }
 
-  setLocalSlides((prev) => {
-    const updated = [...prev];
+ setLocalSlides((prev) => {
+  const updated = [...prev];
 
-    const currentIndex = updated.findIndex(
-      (item) => item.id === slide.id
-    );
+  const currentIndex = updated.findIndex(
+    item => item.id === slide.id
+  );
 
-    const newIndex = currentIndex + move;
+  const newIndex = currentIndex + move;
 
-    if (
-      currentIndex === -1 ||
-      newIndex < 0 ||
-      newIndex >= updated.length
-    ) {
-      return prev;
-    }
+  if (
+    currentIndex === -1 ||
+    newIndex < 0 ||
+    newIndex >= updated.length
+  ) {
+    return prev;
+  }
 
-    [updated[currentIndex], updated[newIndex]] =
-      [updated[newIndex], updated[currentIndex]];
+  [updated[currentIndex], updated[newIndex]] =
+    [updated[newIndex], updated[currentIndex]];
 
-    return updated;
-  });
+  updated[currentIndex] = {
+    ...updated[currentIndex],
+    position: currentIndex + 1
+  };
+
+  updated[newIndex] = {
+    ...updated[newIndex],
+    position: newIndex + 1
+  };
+
+  return updated;
+});
+  setLoading(false);
 }
 
   return (
@@ -283,7 +333,7 @@ export default function HeroForm({ slides = [] }) {
               <button
                 type="button"
                 onClick={() => moveSlide(slide,-1)}
-                disabled={slide.position===1}
+                disabled={slide.position===1 || loading}
                 aria-label="Μετακίνηση πάνω"
               >
                 <ArrowUp size={18} />
@@ -292,7 +342,7 @@ export default function HeroForm({ slides = [] }) {
               <button
                 type="button"
                 onClick={() => moveSlide(slide,1)}
-                disabled={slide.position===localSlides.length-1}
+                disabled={slide.position===localSlides.length || loading}
                 aria-label="Μετακίνηση κάτω"
               >
                 <ArrowDown size={18} />
@@ -432,9 +482,8 @@ export default function HeroForm({ slides = [] }) {
               id="hero-position"
               type="number"
               name="position"
-              min="1"
-              value={form.position}
-              onChange={handleChange}
+              value={localSlides.length+1}
+              readOnly
             />
           </div>
 

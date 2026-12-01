@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import HeroForm from "../../adminComponents/HeroForm";
 import FeaturedAdjust from "../../adminComponents/FeaturedAdjust";
+import CategoryAdjust from "../../adminComponents/CategoryAdjust";
 import { createClient } from "../../../../lib/supabase/client";
 
 export default function HomepageAdmin() {
@@ -56,7 +57,16 @@ export default function HomepageAdmin() {
         {(!adjust || adjust === "category") &&<section className="homepage-admin-card">
           <h2>Κατηγορίες</h2>
           <p>Ορισμός κατηγοριών και πως εμφανίζονται στην αρχική.</p>
-          <button>Διαχείριση</button>
+          <button
+            onClick={()=>
+            {
+              if(!adjust)
+                setAdjust("category");
+              else
+                return;
+            }
+            }
+          >Διαχείριση</button>
         </section>}
 
         {(!adjust || adjust === "products")&&<section className="homepage-admin-card">
@@ -88,6 +98,11 @@ export default function HomepageAdmin() {
       {adjust==="products" && <div className="homepage-content">
           <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
           <FeaturedAdjust/>
+      </div>}
+
+      {adjust==="category" && <div className="homepage-content">
+          <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
+          <CategoryAdjust/>
       </div>}
 
     </section>

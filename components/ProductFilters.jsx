@@ -5,14 +5,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { createClient } from "../lib/supabase/client";
 
-const categories = [
-  { name: "Όλα", slug: null },
-  { name: "Ρούχα", slug: "clothes" },
-  { name: "Παπούτσια", slug: "shoes" },
-  { name: "Τσάντες", slug: "bags" },
-  { name: "Αξεσουάρ", slug: "accessories" },
-];
+
 
 const clothesSizes = ["XS", "S", "M", "L", "XL"];
 const shoeSizes = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
@@ -27,7 +22,7 @@ export default function ProductFilters({ maxPriceStart = 250,type
   const selectedSize = searchParams.get("size") ?? "all";
 
   const [openCat, setOpenCat] = useState(false);
-
+  const [categories,setCategories]=useState([]);
   const priceLimit = Math.max(0, Number(maxPriceStart) || 0);
   const urlPrice = searchParams.get("price");
 
@@ -39,6 +34,24 @@ export default function ProductFilters({ maxPriceStart = 250,type
     : priceLimit;
 
   const [sliderPrice, setSliderPrice] = useState(selectedPrice);
+
+  useEffect(()=>{
+    const supabase =createClient();
+
+    async function loadCat(){
+      const{data,error}=await supabase
+        .from("categories")
+        .select("*")
+        .is("parent_id", null);
+
+      if(error){
+        console.error(error);
+        return;
+      }
+      setCategories(data);  
+    }
+    loadCat();
+  },[]);
 
   useEffect(() => {
     setSliderPrice(selectedPrice);

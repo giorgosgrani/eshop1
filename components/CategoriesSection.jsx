@@ -16,7 +16,7 @@ export default function CategoriesSection() {
       const{data,error}= await supabase
         .from("categories")
         .select("*")
-        .order("id");
+        .order("sort_order");
     
       if(error){
         console.log("error retrieving categories",error);
