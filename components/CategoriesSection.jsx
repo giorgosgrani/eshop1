@@ -16,6 +16,7 @@ export default function CategoriesSection() {
       const{data,error}= await supabase
         .from("categories")
         .select("*")
+        .is("parent_id", null)
         .order("sort_order");
     
       if(error){

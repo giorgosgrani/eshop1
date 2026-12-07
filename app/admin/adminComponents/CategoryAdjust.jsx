@@ -87,7 +87,24 @@ export default function CategoryAdjust() {
 
         imageUrl = urlData.publicUrl;
       }
+      const parentId = form.parent_id
+        ? Number(form.parent_id)
+        : null;
 
+      const relevantCategories = parentId
+        ? subCategories.filter(sub => sub.parent_id === parentId)
+        : categories;
+
+      const base = parentId ? parentId * 10 : 0;
+
+      const maxSort = Math.max(
+        base,
+        ...relevantCategories
+          .map(item => item.sort_order ?? 0)
+          .filter(order => !parentId || (order > base && order < base + 10))
+      );
+      
+      
       const { data, error } = await supabase
         .from("categories")
         .insert({
@@ -96,7 +113,7 @@ export default function CategoryAdjust() {
           parent_id: form.parent_id
             ? Number(form.parent_id)
             : null,
-          image_url: imageUrl,
+          sort_order:maxSort + 1,
         })
         .select()
         .single();

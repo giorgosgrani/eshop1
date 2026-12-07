@@ -54,19 +54,51 @@ export default function HeroForm({ slides = [] }) {
 
     if (!confirmDelete) return;
 
-    const { error } = await supabase
-      .from("hero_slides")
-      .delete()
-      .eq("id", slide.id);
+    setLoading(true);
 
-    if (error) {
-      console.error(error);
-      return;
+    try {
+      // 1. Διαγραφή του slide από το Supabase
+      const { error } = await supabase
+        .from("hero_slides")
+        .delete()
+        .eq("id", slide.id);
+
+      if (error) throw error;
+
+      // 2. Βρίσκουμε τα slides που βρίσκονται μετά από αυτό
+      const slidesToUpdate = localSlides
+        .filter(item => item.position > slide.position)
+        .sort((a, b) => a.position - b.position);
+
+      // 3. Μειώνουμε το position τους κατά 1 στο Supabase
+      for (const item of slidesToUpdate) {
+        const { error: updateError } = await supabase
+          .from("hero_slides")
+          .update({ position: item.position - 1 })
+          .eq("id", item.id);
+
+        if (updateError) throw updateError;
+      }
+
+      // 4. Ενημερώνουμε το React state
+      setLocalSlides(prev =>
+        prev
+          .filter(item => item.id !== slide.id)
+          .map(item => ({
+            ...item,
+            position:
+              item.position > slide.position
+                ? item.position - 1
+                : item.position
+          }))
+      );
+
+    } catch (error) {
+      console.error("Σφάλμα διαγραφής:", error);
+      alert("Παρουσιάστηκε πρόβλημα κατά τη διαγραφή ή την ενημέρωση της σειράς.");
+    } finally {
+      setLoading(false);
     }
-
-    setLocalSlides((prev) =>
-      prev.filter((item) => item.id !== slide.id)
-    );
   }
 
   function handleChange(e) {
@@ -120,7 +152,7 @@ export default function HeroForm({ slides = [] }) {
         image: imageUrl,
         button_text: form.button_text,
         button_link: form.button_link,
-        position: Number(form.position),
+        position: Math.max(0, ...localSlides.map(slide => slide.position ?? 0)) + 1,
         text_color: form.text_color,
       })
       .select()
@@ -482,7 +514,7 @@ export default function HeroForm({ slides = [] }) {
               id="hero-position"
               type="number"
               name="position"
-              value={localSlides.length+1}
+              value={Math.max(0,...localSlides.map((slide)=>slide.position??0))+1}
               readOnly
             />
           </div>

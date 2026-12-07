@@ -3,23 +3,19 @@ import { useEffect, useState } from "react";
 import HeroForm from "../../adminComponents/HeroForm";
 import FeaturedAdjust from "../../adminComponents/FeaturedAdjust";
 import CategoryAdjust from "../../adminComponents/CategoryAdjust";
+import PromoAdjust from "../../adminComponents/PromoAdjust";
 import { createClient } from "../../../../lib/supabase/client";
 
 export default function HomepageAdmin() {
   const [adjust,setAdjust]=useState("");
   const supabase = createClient();
   const [slideData,setSlideData]=useState(null);
+  const [promoData,setPromoData]=useState(null);
   
   
   useEffect(()=>{
     async function getSlides(){
-      const{data:{user},error:user_error}= await supabase.auth.getUser();
-
-      if(user_error){
-        throw user_error;
-      }
-      const user_id=user.id;
-
+      
       const { data, error } = await supabase
         .from("hero_slides")
         .select("*")
@@ -30,6 +26,20 @@ export default function HomepageAdmin() {
       setSlideData(data ?? []);
     }
     getSlides();
+  },[]);
+
+  useEffect(()=>{
+    async function getPromos(){
+      const { data, error } = await supabase
+        .from("promo_banners")
+        .select("*")
+        .order("position", { ascending: true });
+
+      if (error) throw error;
+
+      setPromoData(data??[]);
+    }
+    getPromos();
   },[]);
   return (
     <section className="homepage-admin">
@@ -87,7 +97,16 @@ export default function HomepageAdmin() {
         {(!adjust || adjust === "promo") &&<section className="homepage-admin-card">
           <h2>Promotional Banners</h2>
           <p>Επεξεργασία εικόνων και προσφορών.</p>
-          <button>Διαχείριση</button>
+          <button
+            onClick={()=>
+            {
+              if(!adjust)
+                setAdjust("promo");
+              else
+                return;
+            }
+            }
+          >Διαχείριση</button>
         </section>}
       </div>
       {adjust==="hero" && <div className="homepage-content">
@@ -103,6 +122,11 @@ export default function HomepageAdmin() {
       {adjust==="category" && <div className="homepage-content">
           <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
           <CategoryAdjust/>
+      </div>}
+
+      {adjust==="promo" && <div className="homepage-content">
+          <button className="close-button" onClick={()=>setAdjust("")} >Κλείσιμο επεξεργασίας</button>
+          <PromoAdjust promos={promoData??[]}/>
       </div>}
 
     </section>
