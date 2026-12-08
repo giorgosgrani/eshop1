@@ -4849,6 +4849,10 @@ main {
   gap: 15px;
   padding: 12px 0;
   font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.order-product:last-child{
+   border-bottom:none;
 }
 
 .order-product strong {
@@ -4956,4 +4960,8 @@ main {
   .order-total strong {
     font-size: 20px;
   }
+}
+.details-image{
+  display: flex;
+  gap:20px;
 }

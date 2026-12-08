@@ -85,6 +85,7 @@ export default async function ProductsPage({ searchParams }) {
     isFeatured: product.is_featured,
     sizes: (product.product_variants ?? [])
     .filter((variant) => variant.stock > 0)
+    .sort((a, b) => a.id - b.id)
     .map((variant) => ({
       id: variant.id,
       size: variant.size,
