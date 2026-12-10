@@ -7,6 +7,8 @@ import { useState,useEffect } from "react";
 export default function Orders() {
   const [orders,setOrders]=useState([]);
   const supabase = createClient();
+  const [loadingComplete,setLoadingComplete]=useState(false);
+  const [show,setShow]=useState("all");
 
   useEffect(()=>{
     async function loadOrders(){
@@ -34,27 +36,73 @@ export default function Orders() {
     loadOrders();
   },[]);
 
+  async function completeOrder(order){
+    setLoadingComplete(true);
+    try{
+      const {data,error}= await supabase
+      .from("orders")
+      .update({status:"completed"})
+      .eq("id",order.id)
+      .select()
+      .single();
+
+      if(error){
+       throw error;
+      }
+
+      setOrders((prev)=>
+        prev.map((item)=>
+          item.id === order.id?
+          {...item,status:"completed"}:
+          item
+        )
+      );
+      setLoadingComplete(false);
+    }
+    catch(error){
+      console.error(error);
+    }
+    finally{
+      setLoadingComplete(false);
+    }
+  }
+
+  const toShow = orders.filter((order)=>{
+    if(show==="pending" || show==="completed"){
+      return order.status === show;
+    }
+    else{
+      return true;
+    }
+  }
+  );
   return (
     <main className="orders-page">
       <div className="orders-header">
-        <div className="orders-stat">
+        <div className={`orders-stat ${show === "all" ? "active" : ""}`}
+          onClick={()=>setShow("all")}
+        >
           <h5>Σύνολο</h5>
           <strong>{orders.length}</strong>
         </div>
 
-        <div className="orders-stat">
+        <div className={`orders-stat ${show === "pending" ? "active" : ""}`}
+          onClick={()=>setShow("pending")}
+        >
           <h5>Εκκρεμείς</h5>
           <strong>{orders.filter((order)=>order.status==="pending").length}</strong>
         </div>
 
-        <div className="orders-stat">
+        <div className={`orders-stat ${show === "completed" ? "active" : ""}`}
+          onClick={()=>setShow("completed")}
+        >
           <h5>Ολοκληρωμένες</h5>
           <strong>{orders.filter((order)=>order.status!=="pending").length}</strong>
         </div>
       </div>
 
       <div className="orders-list">
-        {orders.map((order)=>(
+        {toShow.map((order)=>(
           <details className="summary-flex" key={order.id}>
             <summary>
               <div className="order-info">
@@ -151,7 +199,7 @@ export default function Orders() {
                         <p>Μέγεθος: {item.product_variants?.size}</p>
                         <p>Ποσότητα: {item.quantity}</p>                       
                       </div>
-                      
+
                     </div>
                     
                     <strong>{item.line_total} €</strong>
@@ -165,8 +213,11 @@ export default function Orders() {
               </div>
 
               <div className="order-actions">
-                <button type="button" disabled>
-                  Ολοκλήρωση παραγγελίας
+                <button type="button" disabled={loadingComplete || order.status==="completed"}
+                  onClick={()=>completeOrder(order)}
+                >
+                  {order.status==="completed"?"Ολοκληρωμένη":"Ολοκλήρωση παραγγελίας"}
+                  
                 </button>
               </div>
             </div>

@@ -39,11 +39,6 @@ export default function Aside({user}) {
           Προϊόντα
         </Link>
 
-        <Link href="/admin/categories">
-          <Tags size={20} />
-          Κατηγορίες
-        </Link>
-
         <Link href="/admin/orders">
           <ClipboardList size={20} />
           Παραγγελίες
@@ -56,12 +51,7 @@ export default function Aside({user}) {
 
         <Link href="/admin/homepage">
           <Paintbrush size={20} />
-          Διαχείριση αρχικής
-        </Link>
-
-        <Link href="/admin/settings">
-          <Settings size={20} />
-          Ρυθμίσεις
+          Διαχείριση/Αλλαγές
         </Link>
       </nav>
     </aside>

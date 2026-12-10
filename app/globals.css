@@ -4689,6 +4689,14 @@ main {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+.orders-stat:hover{
+  border:2px solid blue;
+}
+
+.orders-stat.active{
+  border:2px solid blue;
 }
 
 .orders-stat h5 {
