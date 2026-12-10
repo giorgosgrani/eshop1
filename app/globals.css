@@ -4973,3 +4973,597 @@ main {
   display: flex;
   gap:20px;
 }
+/* =========================================
+   CHECKOUT PAGE
+========================================= */
+
+.checkout-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 30px 70px;
+}
+
+/* Επικεφαλίδα */
+
+.checkout-heading {
+  margin-bottom: 35px;
+}
+
+.checkout-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.checkout-steps a
+ {
+  text-decoration: none;
+  color: #64748b;
+}
+.checkout-steps button{
+  border:none;
+  background-color: white;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.checkout-steps button:hover{
+  color: #171717;
+}
+
+.checkout-steps a:hover {
+  color: #171717;
+}
+
+.checkout-step-active {
+  font-weight: 600;
+  color: #171717;
+}
+
+.checkout-heading h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0 0 10px;
+}
+
+.checkout-heading p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Κεντρική διάταξη */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.checkout-information {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* Τμήματα φόρμας */
+
+.checkout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.checkout-section h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #171717;
+}
+
+/* Πεδία φόρμας */
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.checkout-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #171717;
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.checkout-field input:focus,
+.checkout-field select:focus,
+.checkout-field textarea:focus {
+  border-color: #171717;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.checkout-field input::placeholder,
+.checkout-field textarea::placeholder {
+  color: #9ca3af;
+}
+
+.checkout-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.checkout-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Τρόποι αποστολής και πληρωμής */
+
+.checkout-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.checkout-option:has(input:checked) {
+  border-color: #171717;
+  background-color: #f9fafb;
+}
+
+.checkout-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #171717;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkout-option svg {
+  color: #374151;
+  flex-shrink: 0;
+}
+
+.checkout-option-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkout-option-info strong {
+  font-size: 14px;
+  color: #171717;
+  font-weight: 600;
+}
+
+.checkout-option-info p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 5px 0 0;
+}
+
+.checkout-option > strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Επιστροφή στο καλάθι */
+
+.checkout-back {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.checkout-back:hover {
+  color: #171717;
+}
+
+/* =========================================
+   ORDER SUMMARY
+========================================= */
+
+.checkout-summary {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 25px;
+  background-color: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.checkout-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.checkout-summary-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #171717;
+}
+
+/* Προϊόντα παραγγελίας */
+
+.checkout-products {
+  display: flex;
+  flex-direction: column;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.checkout-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.checkout-product:first-child {
+  padding-top: 0;
+}
+
+.checkout-product:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.checkout-product-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 75px;
+  height: 90px;
+  background-color: #e5e7eb;
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: #9ca3af;
+}
+
+.checkout-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.checkout-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkout-product-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.checkout-product-info p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 4px 0;
+}
+
+.checkout-product > strong {
+  font-size: 14px;
+  color: #171717;
+  white-space: nowrap;
+}
+
+/* Εκπτωτικό κουπόνι */
+
+.checkout-coupon {
+  display: flex;
+  gap: 8px;
+  padding: 20px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.checkout-coupon input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.checkout-coupon input:focus {
+  border-color: #171717;
+}
+
+.checkout-coupon button {
+  padding: 10px 15px;
+  background-color: #ffffff;
+  color: #171717;
+  border: 1px solid #171717;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.checkout-coupon button:hover {
+  background-color: #171717;
+  color: #ffffff;
+}
+
+/* Ανάλυση κόστους */
+
+.checkout-costs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.checkout-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.checkout-summary-row span {
+  color: #64748b;
+}
+
+.checkout-summary-row strong {
+  color: #171717;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Τελικό ποσό */
+
+.checkout-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #d1d5db;
+}
+
+.checkout-total strong:first-child {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.checkout-total strong:last-child {
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Όροι χρήσης */
+
+.checkout-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.checkout-terms input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: #171717;
+  cursor: pointer;
+}
+
+.checkout-terms a {
+  color: #171717;
+  text-decoration: underline;
+}
+
+/* Υποβολή παραγγελίας */
+
+.checkout-submit {
+  width: 100%;
+  padding: 16px;
+  background-color: #171717;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.checkout-submit:hover:not(:disabled) {
+  background-color: #374151;
+}
+
+.checkout-submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.checkout-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkout-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* =========================================
+   RESPONSIVE CHECKOUT
+========================================= */
+
+@media (max-width: 1100px) {
+  .checkout-layout {
+    gap: 25px;
+  }
+
+  .checkout-summary {
+    padding: 20px;
+  }
+
+  .checkout-section {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .checkout-page {
+    max-width: 750px;
+    padding: 25px 20px 50px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+
+  .checkout-heading h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 500px) {
+  .checkout-page {
+    padding: 20px 12px 40px;
+  }
+
+  .checkout-heading {
+    margin-bottom: 25px;
+  }
+
+  .checkout-heading h1 {
+    font-size: 23px;
+  }
+
+  .checkout-heading p {
+    font-size: 13px;
+  }
+
+  .checkout-information {
+    gap: 15px;
+  }
+
+  .checkout-section,
+  .checkout-summary {
+    padding: 16px;
+    border-radius: 9px;
+  }
+
+  .checkout-section h2,
+  .checkout-summary-heading h2 {
+    font-size: 17px;
+  }
+
+  .checkout-form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .checkout-option {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .checkout-option svg {
+    width: 20px;
+  }
+
+  .checkout-product {
+    gap: 10px;
+  }
+
+  .checkout-product-image {
+    width: 60px;
+    height: 75px;
+  }
+
+  .checkout-product-info h3 {
+    font-size: 13px;
+  }
+
+  .checkout-product > strong {
+    font-size: 13px;
+  }
+
+  .checkout-total strong:last-child {
+    font-size: 23px;
+  }
+
+  .checkout-field input,
+  .checkout-field select,
+  .checkout-field textarea {
+    font-size: 16px;
+  }
+}

@@ -5,6 +5,8 @@ import { useEffect, useState,useRef } from "react";
 import Link from "next/link";
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight,LoaderCircle } from "lucide-react";
 import { createClient } from "../../../lib/supabase/client";
+import {useRouter}  from "next/navigation";
+import Checkout from "../../../components/Checkout";
 
 export default function CartPage() {
   const [cart, setCart] = useState([]);
@@ -16,7 +18,9 @@ export default function CartPage() {
   const [message,setMessage]=useState("");
   const [isGuest, setIsGuest] = useState(false);
   const [focused,setFocused]=useState(null);
-  const [checkOut,setCheckOut]=useState(true);
+  const [checkOut,setCheckOut]=useState(false);
+
+  const router= useRouter();
 
   useEffect(() => {
     async function checkUser() {
@@ -290,6 +294,10 @@ const hasStockIssue = cart.some(
   (product) => product.quantity > product.stock
 );
 
+  if (checkOut) {
+    return <Checkout setCheckOut={setCheckOut} cart={cart}/>;
+  }
+
   return (
     <main className="cart-page">
       <div className="cart-heading">
@@ -303,7 +311,7 @@ const hasStockIssue = cart.some(
           Συνέχεια αγορών <ArrowRight size={17} />
         </Link>
       </div>
-
+    
       {!loaded ? (
         <div className="loading-container">
           <LoaderCircle size={38} className="loading-spinner" />
@@ -414,6 +422,7 @@ const hasStockIssue = cart.some(
             <button
               className="cart-checkout"
               type="button"
+              onClick={() => setCheckOut(true)}
               disabled={isUpdating || hasStockIssue}
               title="Το checkout δεν έχει υλοποιηθεί ακόμη"
             >{hasStockIssue?"Μειώστε τις ποσότητες":"Ολοκλήρωση αγοράς"}
@@ -431,6 +440,9 @@ const hasStockIssue = cart.some(
           </aside>
         </div>
       )}
+    
+      
     </main>
+    
   );
 }
